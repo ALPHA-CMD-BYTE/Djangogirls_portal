@@ -1,7 +1,7 @@
 <?php
 require_once __DIR__ . '/includes/functions.php';
 
-// Only a POST with a valid CSRF token can log a user out
+// Only a POST with a valid CSRF token can log user(s) out
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && verify_csrf()) {
     $_SESSION = [];                                      // clear data
     if (ini_get('session.use_cookies')) {                // remove the session cookie

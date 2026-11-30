@@ -9,11 +9,11 @@ define('DB_USER', 'root');      // XAMPP default
 define('DB_PASS', '');          // XAMPP default (empty)
 
 // Footer details - EDIT THESE (group members can be listed in STU_FIRST_NAME)
-define('STU_FIRST_NAME', 'Osman');
-define('STU_LAST_NAME',  'Sheriff');
+define('STU_FIRST_NAME', 'Group');
+define('STU_LAST_NAME',  'Six(6)');
 define('STU_PROGRAM',    'BSc Hons in Information Technology');
 define('STU_SEMESTER',   'Semester 5');
-define('STU_ID',         '905005490');
+define('STU_ID',         'Limkokwing');
 define('STU_YEAR',       '2026');
 
 // Profile pictures
