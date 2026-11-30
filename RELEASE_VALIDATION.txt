@@ -1,0 +1,33 @@
+DJANGO GIRLS FREETOWN — RELEASE VALIDATION
+Date: 26 November 2026
+
+Static checks completed in the build environment:
+- PHP syntax: PASS — 56 PHP files passed `php -l`.
+- JavaScript syntax: PASS — `node --check assets/js/app.js`.
+- SQL migration review: PASS — additive migration; no DROP TABLE or TRUNCATE TABLE statements.
+- Required handover and upload protection files: PRESENT.
+- Portfolio: 12-page DOCX generated, rendered and visually inspected page by page.
+
+Environment limitation:
+- PDO is installed, but no PDO drivers (including pdo_mysql) are available in the build container.
+- No MySQL/MariaDB server is available in the build container.
+- Consequently, database migration execution, browser/database workflows, authentication, permissions, messages, uploads, payments, assessments and certificates were not integration-tested here.
+
+Production integrations still required:
+- Orange Money merchant onboarding, API checkout and secure webhook/callback verification.
+- Email/SMS provider and email/phone OTP.
+- Stronger guardian verification and organisation-approved safeguarding/incident workflows.
+- Optional WebSocket/push messaging and QR certificate image generation.
+
+Before installation:
+- Back up the website files and export the live database.
+- Confirm the intended owner account before running the migration.
+- Use sql/migrations/2026_11_26_platform_upgrade.sql exactly once against the existing database.
+- Do not import sql/database.sql into the existing installation; it is a fresh/demo installer.
+- Run the XAMPP acceptance checks in UPGRADE_README.md before public release.
+
+2026-11-28 – Shared top-gap correction
+- Removed the desktop-only rule that changed the off-canvas navigation drawer to a static 100dvh block.
+- The navigation drawer remains fixed and hidden off-canvas until opened, at desktop and mobile widths.
+- This prevents an invisible full-viewport navigation element from reserving blank space between the header and every page.
+- No page content, branding, images, database tables, or application workflows were changed in this correction.
