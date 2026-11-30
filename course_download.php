@@ -1,0 +1,5 @@
+<?php
+require_once __DIR__.'/includes/functions.php';require_login();require_verified_account();$id=(int)($_GET['id']??0);
+$q=db()->prepare('SELECT l.file_path,l.title,c.id course_id,c.access_type,c.status FROM course_lessons l JOIN course_modules m ON m.id=l.module_id JOIN courses c ON c.id=m.course_id WHERE l.id=:id');$q->execute([':id'=>$id]);$lesson=$q->fetch();if(!$lesson||$lesson['status']!=='published'||!$lesson['file_path']||!can_access_course((int)current_user()['id'],['id'=>$lesson['course_id'],'access_type'=>$lesson['access_type']])){http_response_code(403);exit('Access denied.');}
+$base=realpath(__DIR__.'/assets/uploads/learning');$path=realpath(__DIR__.'/assets/uploads/learning/'.$lesson['file_path']);if(!$base||!$path||strpos($path,$base.DIRECTORY_SEPARATOR)!==0||!is_file($path)){http_response_code(404);exit('File not found.');}
+$mime=(new finfo(FILEINFO_MIME_TYPE))->file($path);header('Content-Type: '.$mime);header('Content-Length: '.filesize($path));header('Content-Disposition: attachment; filename="'.preg_replace('/[^A-Za-z0-9._-]/','_',basename($path)).'"');header('X-Content-Type-Options: nosniff');readfile($path);exit;
